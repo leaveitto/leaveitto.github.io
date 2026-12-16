@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.6.1] – 2026-12-17
+### Changed
+- Events dashboard viewer: screenshots show at desktop width (1100px) inside a fixed-height frame that scrolls within the image, so the window size stays the same as the AURA viewer.
+
 ## [1.6.0] – 2026-12-17
 ### Changed
 - Events analytics dashboard: clicking the overview preview or any of the three page thumbnails opens an in-page viewer with four dashboard pages (Overview, About, Participants' demographic, Activity progress), one at a time with previous and next arrows, dots, and arrow-key navigation. Dashboard images are unchanged.
