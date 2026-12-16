@@ -1,5 +1,9 @@
 # Changelog
 
+## [1.6.0] – 2026-12-17
+### Changed
+- Events analytics dashboard: clicking the overview preview or any of the three page thumbnails opens an in-page viewer with four dashboard pages (Overview, About, Participants' demographic, Activity progress), one at a time with previous and next arrows, dots, and arrow-key navigation. Dashboard images are unchanged.
+
 ## [1.5.0] – 2026-12-17
 ### Changed
 - AURA card no longer links to the live login-required system. The "Live system" button is removed.

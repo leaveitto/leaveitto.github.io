@@ -88,9 +88,9 @@
             <li><div class="num">30</div><div class="lbl">Council projects tracked, with participants from 7 colleges</div></li>
           </ul>
           <div class="thumbs">
-            <a href="assets/dash_about.jpg" target="_blank" rel="noopener"><img src="assets/dash_about.jpg" alt="About page" loading="lazy"></a>
-            <a href="assets/dash_demographic.jpg" target="_blank" rel="noopener"><img src="assets/dash_demographic.jpg" alt="Participants' Demographic page" loading="lazy"></a>
-            <a href="assets/dash_activity.jpg" target="_blank" rel="noopener"><img src="assets/dash_activity.jpg" alt="Activity Progress page" loading="lazy"></a>
+            <button type="button" class="dash-open" data-index="1" aria-haspopup="dialog" aria-controls="dash-viewer"><img src="assets/dash_about.jpg" alt="About page" loading="lazy"></button>
+            <button type="button" class="dash-open" data-index="2" aria-haspopup="dialog" aria-controls="dash-viewer"><img src="assets/dash_demographic.jpg" alt="Participants' Demographic page" loading="lazy"></button>
+            <button type="button" class="dash-open" data-index="3" aria-haspopup="dialog" aria-controls="dash-viewer"><img src="assets/dash_activity.jpg" alt="Activity Progress page" loading="lazy"></button>
           </div>
           <p class="role">Dashboard developer, team DASH</p>
           <ul class="chips"><li>Google Looker Studio</li><li>Dashboard design</li></ul>
@@ -98,10 +98,10 @@
             <a class="btn ghost small" href="files/C609_EDMS_Research_Proposal.pdf" target="_blank" rel="noopener">Research proposal</a>
           </div>
         </div>
-        <a class="media" href="assets/dash_overview.jpg" target="_blank" rel="noopener">
+        <button type="button" class="media dash-open" data-index="0" aria-haspopup="dialog" aria-controls="dash-viewer">
           <img src="assets/dash_overview.jpg" alt="Dashboard Overview page with KPIs and report completion status" loading="lazy">
           <span class="cap">Overview page</span>
-        </a>
+        </button>
       </article>
 
       <!-- 3. RAG chatbot -->
@@ -397,6 +397,66 @@
   dlg.querySelector(".aura-close").addEventListener("click", function () { dlg.close(); });
   dlg.querySelector(".aura-nav.prev").addEventListener("click", function () { show(index - 1); });
   dlg.querySelector(".aura-nav.next").addEventListener("click", function () { show(index + 1); });
+  for (var d = 0; d < dots.length; d++) {
+    (function (n) { dots[n].addEventListener("click", function () { show(n); }); })(d);
+  }
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
+  });
+})();
+</script>
+<dialog id="dash-viewer" class="aura-viewer" aria-labelledby="dash-viewer-title">
+  <div class="aura-viewer-inner">
+    <button type="button" class="aura-close dash-close" aria-label="Close">&times;</button>
+    <h3 id="dash-viewer-title">Events analytics dashboard</h3>
+    <p class="aura-note">Screenshots of the Looker Studio dashboard built for the JRU Central Student Council. Names are lightly blurred.</p>
+    <div class="aura-stage">
+      <button type="button" class="aura-nav prev dash-prev" aria-label="Previous page">&lsaquo;</button>
+        <figure class="aura-slide dash-slide"><img src="assets/dash_overview.jpg" alt="Overview page with KPIs and report completion status" loading="lazy"></figure>
+        <figure class="aura-slide dash-slide"><img src="assets/dash_about.jpg" alt="About page" loading="lazy"></figure>
+        <figure class="aura-slide dash-slide"><img src="assets/dash_demographic.jpg" alt="Participants' Demographic page" loading="lazy"></figure>
+        <figure class="aura-slide dash-slide"><img src="assets/dash_activity.jpg" alt="Activity Progress page" loading="lazy"></figure>
+      <button type="button" class="aura-nav next dash-next" aria-label="Next page">&rsaquo;</button>
+    </div>
+    <div class="aura-foot">
+      <span class="aura-title dash-title"></span>
+      <div class="aura-dots dash-dots"><button type="button" aria-label="Go to page 1"></button><button type="button" aria-label="Go to page 2"></button><button type="button" aria-label="Go to page 3"></button><button type="button" aria-label="Go to page 4"></button></div>
+      <span class="aura-count dash-count"></span>
+    </div>
+  </div>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById("dash-viewer");
+  if (!dlg) return;
+  var slides = dlg.querySelectorAll(".dash-slide");
+  var dots = dlg.querySelectorAll(".dash-dots button");
+  var titles = ["Overview", "About", "Participants' demographic", "Activity progress"];
+  var count = dlg.querySelector(".dash-count");
+  var title = dlg.querySelector(".dash-title");
+  var index = 0;
+
+  function show(n) {
+    index = (n + slides.length) % slides.length;
+    for (var k = 0; k < slides.length; k++) {
+      slides[k].classList.toggle("is-active", k === index);
+      dots[k].classList.toggle("is-active", k === index);
+    }
+    title.textContent = titles[index];
+    count.textContent = (index + 1) + " / " + slides.length;
+  }
+
+  var opens = document.querySelectorAll(".dash-open");
+  for (var o = 0; o < opens.length; o++) {
+    (function (btn) {
+      btn.addEventListener("click", function () { show(parseInt(btn.getAttribute("data-index"), 10)); dlg.showModal(); });
+    })(opens[o]);
+  }
+  dlg.querySelector(".dash-close").addEventListener("click", function () { dlg.close(); });
+  dlg.querySelector(".dash-prev").addEventListener("click", function () { show(index - 1); });
+  dlg.querySelector(".dash-next").addEventListener("click", function () { show(index + 1); });
   for (var d = 0; d < dots.length; d++) {
     (function (n) { dots[n].addEventListener("click", function () { show(n); }); })(d);
   }
