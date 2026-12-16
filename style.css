@@ -128,6 +128,14 @@ section:last-of-type { border-bottom: none; }
 .gallery img { width: 100%; height: auto; transition: transform .2s ease; }
 .gallery a:hover img { transform: scale(1.02); }
 
+/* AURA module screenshots */
+.modules { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 4px 0 6px; }
+.modules figure { margin: 0; }
+.modules a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.modules img { width: 100%; height: auto; display: block; transition: transform .2s ease; }
+.modules a:hover img { transform: scale(1.03); }
+.modules figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; text-align: center; }
+
 /* Two-column info blocks */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
 .about-grid p { color: var(--ink-2); margin: 0 0 14px; }
@@ -199,6 +207,7 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   section { padding: 60px 0; }
   .skills { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr; }
+  .modules { grid-template-columns: repeat(2, 1fr); }
   .hero .lead, .section-head p, .project p, .card p, .about-grid p, .timeline p, .page-head p, .contact p { text-align: left; }
 }
 
