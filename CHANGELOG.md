@@ -1,8 +1,12 @@
 # Changelog
 
+## [1.6.3] – 2026-12-17
+### Changed
+- AURA viewer: screenshots fill the frame width and scroll vertically only, with no sideways scroll and no cropping.
+
 ## [1.6.2] – 2026-12-17
 ### Changed
-- AURA viewer: screenshots show at their native desktop size inside a fixed-height frame that scrolls within the image, with no cropping. The window size is unchanged.
+- AURA viewer: screenshots shown inside a fixed-height frame that scrolls within the image, with no cropping. The window size is unchanged.
 
 ## [1.6.1] – 2026-12-17
 ### Changed
