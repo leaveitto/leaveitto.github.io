@@ -69,21 +69,12 @@
           </ul>
           <p class="role">System Developer, team of two · cleaned 1,790 member records and 43 engagement files, built the retention model, and delivered every change our panel requested</p>
           <ul class="chips"><li>Python</li><li>scikit-learn</li><li>SMOTE-NC</li><li>SHAP</li><li>PostgreSQL</li></ul>
-          <div class="modules">
-            <figure><a href="assets/aura_executives.jpg" target="_blank" rel="noopener"><img src="assets/aura_executives.jpg" alt="Executives module: revenue to date, path to target and revenue levers (sample UI and sample data)" loading="lazy"></a><figcaption>Executives</figcaption></figure>
-            <figure><a href="assets/aura_acquisition.jpg" target="_blank" rel="noopener"><img src="assets/aura_acquisition.jpg" alt="Acquisition module: pending new memberships and non-members to invite (sample UI and sample data)" loading="lazy"></a><figcaption>Acquisition</figcaption></figure>
-            <figure><a href="assets/aura_engagement.jpg" target="_blank" rel="noopener"><img src="assets/aura_engagement.jpg" alt="Engagement module: event attendance, satisfaction and engagement levels (sample UI and sample data)" loading="lazy"></a><figcaption>Engagement</figcaption></figure>
-            <figure><a href="assets/aura_retention.jpg" target="_blank" rel="noopener"><img src="assets/aura_retention.jpg" alt="Retention module: renewals due, lapse risk and renewal decisions (sample UI and sample data)" loading="lazy"></a><figcaption>Retention</figcaption></figure>
-            <figure><a href="assets/aura_feedback.jpg" target="_blank" rel="noopener"><img src="assets/aura_feedback.jpg" alt="Feedback Analysis module: tone of comments, themes and respondent profile (sample UI and sample data)" loading="lazy"></a><figcaption>Feedback analysis</figcaption></figure>
-            <figure><a href="assets/aura_demographics.jpg" target="_blank" rel="noopener"><img src="assets/aura_demographics.jpg" alt="Demographics module: tiers, industries and participants (sample UI and sample data)" loading="lazy"></a><figcaption>Demographics</figcaption></figure>
-            <figure><a href="assets/aura_segments.jpg" target="_blank" rel="noopener"><img src="assets/aura_segments.jpg" alt="Segments module: membership segments by tenure and events attended (sample UI and sample data)" loading="lazy"></a><figcaption>Segments</figcaption></figure>
-          </div>
-          <p class="note">AURA is an internal tool for a private client, so these screenshots use sample UI and sample data only. The live system is not shown.</p>
+          <p class="note">AURA is a private client system, so its documents and data stay private. Click the image to see sample screenshots.</p>
         </div>
-        <div class="media cover">
-          <img src="assets/prev_aura.jpg" alt="AURA logo" loading="lazy">
+        <button type="button" class="media cover aura-open" aria-haspopup="dialog" aria-controls="aura-dialog">
+          <img src="assets/prev_aura.jpg" alt="AURA logo. Click to view sample screenshots" loading="lazy">
           <span class="cap">Private client system</span>
-        </div>
+        </button>
       </article>
 
       <!-- 2. Looker dashboard -->
@@ -358,5 +349,31 @@
   </div>
 </footer>
 
+<dialog id="aura-dialog" class="aura-dialog" aria-labelledby="aura-dialog-title">
+  <div class="aura-dialog-head">
+    <h3 id="aura-dialog-title">AURA: sample screenshots</h3>
+    <button type="button" class="aura-close" aria-label="Close">&times;</button>
+  </div>
+  <p class="aura-dialog-note">Sample UI and sample data only. The live system is internal and not shown.</p>
+  <div class="modules">
+            <figure><img src="assets/aura_executives.jpg" alt="Executives module: revenue to date, path to target and revenue levers (sample UI and sample data)" loading="lazy"><figcaption>Executives</figcaption></figure>
+            <figure><img src="assets/aura_acquisition.jpg" alt="Acquisition module: pending new memberships and non-members to invite (sample UI and sample data)" loading="lazy"><figcaption>Acquisition</figcaption></figure>
+            <figure><img src="assets/aura_engagement.jpg" alt="Engagement module: event attendance, satisfaction and engagement levels (sample UI and sample data)" loading="lazy"><figcaption>Engagement</figcaption></figure>
+            <figure><img src="assets/aura_retention.jpg" alt="Retention module: renewals due, lapse risk and renewal decisions (sample UI and sample data)" loading="lazy"><figcaption>Retention</figcaption></figure>
+            <figure><img src="assets/aura_feedback.jpg" alt="Feedback Analysis module: tone of comments, themes and respondent profile (sample UI and sample data)" loading="lazy"><figcaption>Feedback analysis</figcaption></figure>
+            <figure><img src="assets/aura_demographics.jpg" alt="Demographics module: tiers, industries and participants (sample UI and sample data)" loading="lazy"><figcaption>Demographics</figcaption></figure>
+            <figure><img src="assets/aura_segments.jpg" alt="Segments module: membership segments by tenure and events attended (sample UI and sample data)" loading="lazy"><figcaption>Segments</figcaption></figure>
+  </div>
+</dialog>
+<script>
+(function () {
+  var dlg = document.getElementById("aura-dialog");
+  if (!dlg) return;
+  var openBtn = document.querySelector(".aura-open");
+  openBtn.addEventListener("click", function () { dlg.showModal(); });
+  dlg.querySelector(".aura-close").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
 </body>
 </html>

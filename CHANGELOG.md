@@ -2,8 +2,8 @@
 
 ## [1.5.0] – 2026-12-17
 ### Changed
-- AURA card no longer links to the live login-required system. Its "Live system" button and cover link are removed.
-- AURA card now shows seven screenshots of its analytics modules (Executives, Acquisition, Engagement, Retention, Feedback analysis, Demographics, Segments), labelled as sample UI and sample data because the internal tool is private.
+- AURA card no longer links to the live login-required system. The "Live system" button is removed.
+- Clicking the AURA image opens an in-page dialog with seven sample-UI screenshots of its analytics modules (Executives, Acquisition, Engagement, Retention, Feedback analysis, Demographics, Segments), labelled as sample data because the internal tool is private.
 
 ## [1.4.0] – 2026-11-28
 ### Changed
