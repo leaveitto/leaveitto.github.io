@@ -71,7 +71,7 @@
           <ul class="chips"><li>Python</li><li>scikit-learn</li><li>SMOTE-NC</li><li>SHAP</li><li>PostgreSQL</li></ul>
           <p class="note">AURA is a private client system, so its documents and data stay private. Click the image to see sample screenshots.</p>
         </div>
-        <button type="button" class="media cover aura-open" aria-haspopup="dialog" aria-controls="aura-dialog">
+        <button type="button" class="media cover aura-open" aria-haspopup="dialog" aria-controls="aura-viewer">
           <img src="assets/prev_aura.jpg" alt="AURA logo. Click to view sample screenshots" loading="lazy">
           <span class="cap">Private client system</span>
         </button>
@@ -349,30 +349,62 @@
   </div>
 </footer>
 
-<dialog id="aura-dialog" class="aura-dialog" aria-labelledby="aura-dialog-title">
-  <div class="aura-dialog-head">
-    <h3 id="aura-dialog-title">AURA: sample screenshots</h3>
+<dialog id="aura-viewer" class="aura-viewer" aria-labelledby="aura-viewer-title">
+  <div class="aura-viewer-inner">
     <button type="button" class="aura-close" aria-label="Close">&times;</button>
-  </div>
-  <p class="aura-dialog-note">Sample UI and sample data only. The live system is internal and not shown.</p>
-  <div class="modules">
-            <figure><img src="assets/aura_executives.jpg" alt="Executives module: revenue to date, path to target and revenue levers (sample UI and sample data)" loading="lazy"><figcaption>Executives</figcaption></figure>
-            <figure><img src="assets/aura_acquisition.jpg" alt="Acquisition module: pending new memberships and non-members to invite (sample UI and sample data)" loading="lazy"><figcaption>Acquisition</figcaption></figure>
-            <figure><img src="assets/aura_engagement.jpg" alt="Engagement module: event attendance, satisfaction and engagement levels (sample UI and sample data)" loading="lazy"><figcaption>Engagement</figcaption></figure>
-            <figure><img src="assets/aura_retention.jpg" alt="Retention module: renewals due, lapse risk and renewal decisions (sample UI and sample data)" loading="lazy"><figcaption>Retention</figcaption></figure>
-            <figure><img src="assets/aura_feedback.jpg" alt="Feedback Analysis module: tone of comments, themes and respondent profile (sample UI and sample data)" loading="lazy"><figcaption>Feedback analysis</figcaption></figure>
-            <figure><img src="assets/aura_demographics.jpg" alt="Demographics module: tiers, industries and participants (sample UI and sample data)" loading="lazy"><figcaption>Demographics</figcaption></figure>
-            <figure><img src="assets/aura_segments.jpg" alt="Segments module: membership segments by tenure and events attended (sample UI and sample data)" loading="lazy"><figcaption>Segments</figcaption></figure>
+    <h3 id="aura-viewer-title">AURA: sample screenshots</h3>
+    <p class="aura-note">Sample UI and sample data only. The live system is internal and not shown.</p>
+    <div class="aura-stage">
+      <button type="button" class="aura-nav prev" aria-label="Previous screenshot">&lsaquo;</button>
+        <figure class="aura-slide"><img src="assets/aura_executives.jpg" alt="Executives module (sample UI and sample data)" loading="lazy"></figure>
+        <figure class="aura-slide"><img src="assets/aura_acquisition.jpg" alt="Acquisition module (sample UI and sample data)" loading="lazy"></figure>
+        <figure class="aura-slide"><img src="assets/aura_engagement.jpg" alt="Engagement module (sample UI and sample data)" loading="lazy"></figure>
+        <figure class="aura-slide"><img src="assets/aura_retention.jpg" alt="Retention module (sample UI and sample data)" loading="lazy"></figure>
+        <figure class="aura-slide"><img src="assets/aura_feedback.jpg" alt="Feedback analysis module (sample UI and sample data)" loading="lazy"></figure>
+        <figure class="aura-slide"><img src="assets/aura_demographics.jpg" alt="Demographics module (sample UI and sample data)" loading="lazy"></figure>
+        <figure class="aura-slide"><img src="assets/aura_segments.jpg" alt="Segments module (sample UI and sample data)" loading="lazy"></figure>
+      <button type="button" class="aura-nav next" aria-label="Next screenshot">&rsaquo;</button>
+    </div>
+    <div class="aura-foot">
+      <span class="aura-title"></span>
+      <div class="aura-dots"><button type="button" aria-label="Go to screenshot 1"></button><button type="button" aria-label="Go to screenshot 2"></button><button type="button" aria-label="Go to screenshot 3"></button><button type="button" aria-label="Go to screenshot 4"></button><button type="button" aria-label="Go to screenshot 5"></button><button type="button" aria-label="Go to screenshot 6"></button><button type="button" aria-label="Go to screenshot 7"></button></div>
+      <span class="aura-count"></span>
+    </div>
   </div>
 </dialog>
 <script>
 (function () {
-  var dlg = document.getElementById("aura-dialog");
+  var dlg = document.getElementById("aura-viewer");
   if (!dlg) return;
-  var openBtn = document.querySelector(".aura-open");
-  openBtn.addEventListener("click", function () { dlg.showModal(); });
+  var slides = dlg.querySelectorAll(".aura-slide");
+  var dots = dlg.querySelectorAll(".aura-dots button");
+  var titles = ["Executives", "Acquisition", "Engagement", "Retention", "Feedback analysis", "Demographics", "Segments"];
+  var count = dlg.querySelector(".aura-count");
+  var title = dlg.querySelector(".aura-title");
+  var index = 0;
+
+  function show(n) {
+    index = (n + slides.length) % slides.length;
+    for (var k = 0; k < slides.length; k++) {
+      slides[k].classList.toggle("is-active", k === index);
+      dots[k].classList.toggle("is-active", k === index);
+    }
+    title.textContent = titles[index];
+    count.textContent = (index + 1) + " / " + slides.length;
+  }
+
+  document.querySelector(".aura-open").addEventListener("click", function () { show(0); dlg.showModal(); });
   dlg.querySelector(".aura-close").addEventListener("click", function () { dlg.close(); });
+  dlg.querySelector(".aura-nav.prev").addEventListener("click", function () { show(index - 1); });
+  dlg.querySelector(".aura-nav.next").addEventListener("click", function () { show(index + 1); });
+  for (var d = 0; d < dots.length; d++) {
+    (function (n) { dots[n].addEventListener("click", function () { show(n); }); })(d);
+  }
   dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+  dlg.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowLeft") show(index - 1);
+    if (e.key === "ArrowRight") show(index + 1);
+  });
 })();
 </script>
 </body>

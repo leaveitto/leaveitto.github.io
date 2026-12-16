@@ -128,22 +128,28 @@ section:last-of-type { border-bottom: none; }
 .gallery img { width: 100%; height: auto; transition: transform .2s ease; }
 .gallery a:hover img { transform: scale(1.02); }
 
-/* AURA screenshot dialog */
-.aura-open { width: 100%; padding: 0; font: inherit; cursor: pointer; text-align: left; }
-.aura-dialog { border: 1px solid var(--line); border-radius: 14px; padding: 20px; width: min(960px, 92vw); max-height: 90vh; overflow: auto; background: #fff; color: inherit; }
-.aura-dialog::backdrop { background: rgba(0, 0, 0, .55); }
-.aura-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.aura-dialog-head h3 { margin: 0; font-size: 18px; }
-.aura-close { border: 0; background: none; font-size: 26px; line-height: 1; cursor: pointer; color: var(--ink-2); padding: 0 4px; }
-.aura-dialog-note { font-size: 13px; color: var(--muted); margin: 6px 0 14px; }
-
-/* AURA module screenshots */
-.modules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.modules figure { margin: 0; }
-.modules a { display: block; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
-.modules img { width: 100%; height: auto; display: block; transition: transform .2s ease; }
-.modules a:hover img { transform: scale(1.03); }
-.modules figcaption { font-size: 12px; color: var(--muted); margin-top: 4px; text-align: center; }
+/* AURA screenshot viewer */
+.aura-open { width: 100%; padding: 0; font: inherit; cursor: pointer; text-align: left; display: block; }
+.aura-viewer { border: 1px solid var(--line); border-radius: 14px; padding: 0; width: min(900px, 94vw); max-height: 92vh; background: #fff; color: var(--ink); font-family: inherit; font-size: 15px; line-height: 1.5; box-sizing: border-box; }
+.aura-viewer::backdrop { background: rgba(0, 0, 0, .55); }
+.aura-viewer-inner { position: relative; padding: 20px 56px 16px; box-sizing: border-box; }
+.aura-viewer h3 { margin: 0 0 4px; font-size: 17px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.aura-viewer .aura-note { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+.aura-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: transparent; color: var(--ink-2); font-size: 24px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.aura-close:hover { background: var(--soft); }
+.aura-stage { position: relative; background: var(--soft); border-radius: 10px; min-height: 240px; display: flex; align-items: center; justify-content: center; }
+.aura-slide { margin: 0; display: none; width: 100%; text-align: center; }
+.aura-slide.is-active { display: block; }
+.aura-slide img { display: block; max-width: 100%; max-height: 66vh; width: auto; height: auto; margin: 0 auto; object-fit: contain; }
+.aura-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: #fff; color: var(--ink); font-size: 22px; line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; }
+.aura-nav:hover { border-color: var(--ink); }
+.aura-nav.prev { left: 8px; }
+.aura-nav.next { right: 8px; }
+.aura-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 0; font-size: 13px; color: var(--muted); }
+.aura-foot .aura-title { color: var(--ink-2); font-weight: 500; }
+.aura-dots { display: flex; gap: 6px; }
+.aura-dots button { width: 8px; height: 8px; border-radius: 50%; border: 0; padding: 0; background: var(--line); cursor: pointer; }
+.aura-dots button.is-active { background: var(--ink); }
 
 /* Two-column info blocks */
 .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
@@ -216,7 +222,6 @@ footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; g
   section { padding: 60px 0; }
   .skills { grid-template-columns: 1fr; }
   .gallery { grid-template-columns: 1fr; }
-  .modules { grid-template-columns: repeat(2, 1fr); }
   .hero .lead, .section-head p, .project p, .card p, .about-grid p, .timeline p, .page-head p, .contact p { text-align: left; }
 }
 
